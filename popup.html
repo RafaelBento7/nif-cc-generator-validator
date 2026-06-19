@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador e Validador PT - NIF / NIPC / CC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Gerador e Validador PT - NIF / NIPC / CC</h1>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="nif" role="tab" aria-selected="true">NIF / NIPC</button>
+    <button class="tab" data-tab="cc" role="tab" aria-selected="false">Cartão de Cidadão</button>
+  </nav>
+
+  <!-- NIF / NIPC -->
+  <section class="panel is-active" data-panel="nif">
+    <div class="block">
+      <label class="block-label" for="nif-type">Gerar</label>
+      <div class="row">
+        <select id="nif-type"></select>
+        <button id="nif-generate" class="btn btn-primary">Gerar</button>
+      </div>
+      <div id="nif-result" class="result" hidden>
+        <span class="result-value" id="nif-value"></span>
+        <button class="btn btn-copy" id="nif-copy">Copiar</button>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="block">
+      <label class="block-label" for="nif-input">Validar</label>
+      <div class="row">
+        <input id="nif-input" type="text" inputmode="numeric"
+               placeholder="Insere um NIF ou NIPC" autocomplete="off" />
+        <button id="nif-validate" class="btn">Validar</button>
+      </div>
+      <div id="nif-feedback" class="feedback" hidden></div>
+    </div>
+  </section>
+
+  <!-- CC -->
+  <section class="panel" data-panel="cc">
+    <div class="block">
+      <label class="block-label">Gerar</label>
+      <div class="row">
+        <button id="cc-generate" class="btn btn-primary btn-block">Gerar número de CC</button>
+      </div>
+      <div id="cc-result" class="result" hidden>
+        <span class="result-value" id="cc-value"></span>
+        <button class="btn btn-copy" id="cc-copy">Copiar</button>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="block">
+      <label class="block-label" for="cc-input">Validar</label>
+      <div class="row">
+        <input id="cc-input" type="text"
+               placeholder="Ex.: 12345678 9 ZX6" autocomplete="off" />
+        <button id="cc-validate" class="btn">Validar</button>
+      </div>
+      <div id="cc-feedback" class="feedback" hidden></div>
+    </div>
+  </section>
+
+  <script src="js/popup.js"></script>
+</body>
+</html>
