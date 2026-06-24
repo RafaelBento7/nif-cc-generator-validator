@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Gerador e Validador PT - NIF / NIPC / CC",
   "version": "1.0.0",
-  "description": "Gera e valida NIF, NIPC e número de Cartão de Cidadão portugueses. Para fins de desenvolvimento e testes apenas, qualquer dado gerado não deverá ser utilizado em transações ou qualquer outro movimento real.",
+  "description": "Gera e valida NIF, NIPC e Cartão de Cidadão portugueses. Para uso em desenvolvimento e testes apenas.",
   "action": {
     "default_popup": "popup.html",
     "default_title": "Gerador e Validador PT - NIF / NIPC / CC",
