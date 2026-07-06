@@ -89,10 +89,7 @@ document.querySelectorAll('.tab').forEach((tab) => {
 /* NIF / NIPC                                                          */
 /* ------------------------------------------------------------------ */
 
-// value='' means "Aleatório" — pick any prefix from ALL_PREFIXES.
-// value='XX' generates a NIF starting with that prefix.
 const NIF_OPTIONS = [
-  { value: '',   label: 'Aleatório' },
   { value: '1',  label: 'Pessoa singular - 1' },
   { value: '2',  label: 'Pessoa singular - 2' },
   { value: '3',  label: 'Pessoa singular - 3' },
@@ -120,6 +117,7 @@ const nifTypeSelect = $('nif-type');
 NIF_OPTIONS.forEach(({ value, label }) => {
   nifTypeSelect.appendChild(Object.assign(document.createElement('option'), { value, textContent: label }));
 });
+nifTypeSelect.value = '3';
 
 let nifCurrent = '';
 
@@ -147,6 +145,8 @@ $('nif-generate').addEventListener('click', generateNIF);
 $('nif-copy').addEventListener('click', () => copyText(nifCurrent, $('nif-copy')));
 $('nif-validate').addEventListener('click', validateNIF);
 $('nif-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') validateNIF(); });
+
+generateNIF();
 
 /* ------------------------------------------------------------------ */
 /* CC                                                                  */
